@@ -2,6 +2,7 @@
 #define MOVIES_H
 
 #include <stdint.h>
+#include <stddef.h>
 
 #define MAX_MOVIES 50
 #define MAX_TITLE_LEN 100
@@ -12,6 +13,11 @@ typedef struct {
     uint8_t min_age;
     uint16_t total_audience;
 } Movie;
+
+typedef struct {
+    Movie items[MAX_MOVIES];
+    size_t count;
+} MovieCatalog;
 
 int init_movie_catalog(MovieCatalog *catalog, size_t initial_capacity);
 void free_movie_catalog(MovieCatalog *catalog);
