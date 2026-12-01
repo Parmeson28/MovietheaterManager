@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include "movies.h"
 #include "sessions.h"
+#include "io_validation.h"
 
 static void scan_movie(MovieCatalog * c){
     int min_age;
