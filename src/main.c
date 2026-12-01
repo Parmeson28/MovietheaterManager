@@ -4,6 +4,18 @@
 #include "sessions.h"
 #include "io_validation.h"
 
+static void list_movies(MovieCatalog *catalog) {
+    if (catalog == NULL || catalog->count == 0) {
+        printf("\nNenhum filme cadastrado ainda.\n");
+        return;
+    }
+
+    printf("\n=== Filmes Cadastrados ===\n");
+    for (size_t i = 0; i < catalog->count; i++) {
+        print_movie(&catalog->items[i]);
+    }
+}
+
 static void scan_movie(MovieCatalog * c){
     int min_age;
     char name[MAX_TITLE_LEN];
@@ -73,17 +85,6 @@ static void print_menu(void) {
     printf("=================================================\n");
 }
 
-static void list_movies(MovieCatalog *catalog) {
-    if (catalog == NULL || catalog->count == 0) {
-        printf("\nNenhum filme cadastrado ainda.\n");
-        return;
-    }
-
-    printf("\n=== Filmes Cadastrados ===\n");
-    for (size_t i = 0; i < catalog->count; i++) {
-        print_movie(&catalog->items[i]);
-    }
-}
 
 int main(){
     MovieCatalog catalog;
