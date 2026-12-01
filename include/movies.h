@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
+#define INITIAL_MOVIE_CAPACITY 8
 #define MAX_MOVIES 50
 #define MAX_TITLE_LEN 100
 
