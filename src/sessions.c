@@ -107,7 +107,7 @@ void print_schedule(SessionSchedule *schedule, MovieCatalog *catalog) {
 
     for (size_t i = 0; i < schedule->count; i++) {
         Session *s = &schedule->items[i];
-        Movie *m = find_movie_by_id_const(catalog, s->movie_id);
+        Movie *m = find_movie_by_id(catalog, s->movie_id);
         print_session(s, m);
     }
 }
