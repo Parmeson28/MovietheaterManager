@@ -67,8 +67,7 @@ int add_session(SessionSchedule *schedule, MovieCatalog *catalog, uint8_t movie_
     Movie *movie = find_movie_by_id(catalog, movie_id);
     if (movie == NULL) return -2;
 
-    if(audience < 0) return -3;
-    if(weekday < 1 || weekday > 7) return -3;
+    if(weekday == 0 || weekday > 7) return -3;
 
     if (ensure_session_capacity(schedule) != 0) return -1;
     
