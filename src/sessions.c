@@ -60,7 +60,7 @@ static int ensure_session_capacity(SessionSchedule *schedule) {
     return 0;
 }
 
-int add_session(SessionSchedule *schedule, MovieCatalog *catalog, int movie_id, int weekday, int start_hour, int audience) {
+int add_session(SessionSchedule *schedule, MovieCatalog *catalog, uint8_t movie_id, uint8_t weekday, int start_hour, uint16_t audience) {
     if(schedule == NULL) return -1;
     if(catalog == NULL) return -1;
 
