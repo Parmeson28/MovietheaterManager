@@ -16,8 +16,9 @@ typedef struct {
 } Movie;
 
 typedef struct {
-    Movie items[MAX_MOVIES];
+    Movie *items;
     size_t count;
+    size_t capacity;
 } MovieCatalog;
 
 int init_movie_catalog(MovieCatalog *catalog, size_t initial_capacity);
