@@ -79,7 +79,7 @@ Movie *find_movie_by_id(MovieCatalog *catalog, int id) {
     return NULL;
 }
 
-void print_movie(const Movie *movie) {
+void print_movie(Movie *movie) {
     if (movie == NULL) {
         printf("Filme invalido (NULL)\n");
         return;
