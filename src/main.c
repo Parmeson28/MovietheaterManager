@@ -104,7 +104,7 @@ int main(){
     int option = -1;
     do {
         print_menu();
-        if (read_int("Escolha uma opcao: ", &option) != 0) {
+        if (scanf("Escolha uma opcao: ", &option) != 0) {
             break;
         }
 
