@@ -39,3 +39,27 @@ int read_int(const char *prompt, int *out_value) {
         printf("Entrada invalida! Digite um numero inteiro.\n");
     }
 }
+
+int read_line(const char *prompt, char *buffer, size_t size) {
+    if (buffer == NULL || size == 0) {
+        return -1;
+    }
+
+    if (prompt != NULL) {
+        printf("%s", prompt);
+    }
+
+    if (fgets(buffer, (int)size, stdin) == NULL) {
+        buffer[0] = '\0';
+        return -1;
+    }
+
+    size_t len = strlen(buffer);
+    if (len > 0 && buffer[len - 1] == '\n') {
+        buffer[len - 1] = '\0';
+    } else {
+        clear_stdin_buffer();
+    }
+
+    return 0;
+}
