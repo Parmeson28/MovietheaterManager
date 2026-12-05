@@ -63,3 +63,7 @@ int read_line(const char *prompt, char *buffer, size_t size) {
 
     return 0;
 }
+
+Movie *validate_existing_movie(const MovieCatalog *catalog, int movie_id) {
+    return find_movie_by_id_const(catalog, movie_id);
+}
