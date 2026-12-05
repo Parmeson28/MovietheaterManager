@@ -54,7 +54,7 @@ static void handle_add_session(SessionSchedule *schedule, MovieCatalog *catalog)
         return;
     }
 
-    if (read_int_in_range("Hora de inicio (0 a 23): ", 0, 23, &start_hour) != 0) {
+    if (read_int("Hora de inicio (0 a 23): ", &start_hour) != 0) {
         return;
     }
 
@@ -104,7 +104,7 @@ int main(){
     int option = -1;
     do {
         print_menu();
-        if (scanf("Escolha uma opcao: ", &option) != 0) {
+        if (read_int("Escolha uma opcao: ", &option) != 0) {
             break;
         }
 
