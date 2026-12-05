@@ -9,3 +9,26 @@ int is_valid_weekday(int weekday) {
 int is_valid_audience(int audience) {
     return (audience >= 0) ? 1 : 0;
 }
+
+int read_int(const char *prompt, int *out_value) {
+    if (out_value == NULL) {
+        return -1;
+    }
+
+    while (1) {
+        if (prompt != NULL) {
+            printf("%s", prompt);
+        }
+
+        int value = 0;
+        int matched = scanf("%d", &value);
+        clear_stdin_buffer();
+
+        if (matched == 1) {
+            *out_value = value;
+            return 0;
+        }
+
+        printf("Entrada invalida! Digite um numero inteiro.\n");
+    }
+}
