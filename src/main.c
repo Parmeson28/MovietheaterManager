@@ -19,7 +19,7 @@ static void list_movies(MovieCatalog *catalog) {
 static void scan_movie(MovieCatalog * c){
     int min_age;
     char name[MAX_TITLE_LEN];
-    printf("digita ai para eu ver uma parada:\n");
+    printf("Digite o nome do filme e a idade indicativa:\n");
     if (scanf("%d %99s", &min_age, name) == 2) {
         if (add_movie(c, name, min_age) >= 0) {
             printf("deu certo\n");
