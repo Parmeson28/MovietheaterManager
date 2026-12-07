@@ -28,10 +28,10 @@ int read_int(const char *prompt, int *out_value) {
         }
 
         int value = 0;
-        int matched = scanf("%d", &value);
+        int ret = scanf("%d", &value);
         clear_stdin_buffer();
 
-        if (matched == 1) {
+        if (ret == 1) {
             *out_value = value;
             return 0;
         }
