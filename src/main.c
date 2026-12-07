@@ -4,9 +4,22 @@
 #include "../include/sessions.h"
 #include "../include/io_validation.h"
 
+
+static void confirm_to_continue(){
+    printf("===================================\n");
+    printf("\nPressione Enter para continuar...\n");
+    getchar();
+    clear_stdin_buffer();
+}
+
+
 static void list_movies(MovieCatalog *catalog) {
+    
+    int a;
+
     if (catalog == NULL || catalog->count == 0) {
         printf("\nNenhum filme cadastrado ainda.\n");
+        confirm_to_continue();
         return;
     }
 
@@ -14,6 +27,9 @@ static void list_movies(MovieCatalog *catalog) {
     for (size_t i = 0; i < catalog->count; i++) {
         print_movie(&catalog->items[i]);
     }
+
+    confirm_to_continue();
+    
 }
 
 static void scan_movie(MovieCatalog * c){
@@ -25,7 +41,17 @@ static void scan_movie(MovieCatalog * c){
     scanf("%d" , &min_age);
 
     if (add_movie(c, name, min_age) >= 0) {
-        printf("deu certo\n");
+        printf("Preview do filme:\n");
+        printf("===================================\n");
+        printf("| Nome.............: %s\n", name);
+        if (min_age == 0) {
+            printf("| Classificacao....: Livre\n");
+        } else {
+            printf("| Classificacao....: %d anos\n", min_age);
+        }
+        printf("| Publico total....: %d pessoas\n", 0);
+        
+        confirm_to_continue();
     }
     
 }
