@@ -16,8 +16,6 @@ static void confirm_to_continue(){
 
 static void list_movies(MovieCatalog *catalog) {
     
-    int a;
-
     if (catalog == NULL || catalog->count == 0) {
         printf("\nNenhum filme cadastrado ainda.\n");
         confirm_to_continue();
@@ -34,7 +32,6 @@ static void list_movies(MovieCatalog *catalog) {
 
 static void list_movies_for_session(MovieCatalog *catalog) {
     
-    int a;
 
     if (catalog == NULL || catalog->count == 0) {
         printf("\nNenhum filme cadastrado ainda.\n");
