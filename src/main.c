@@ -53,8 +53,7 @@ static void scan_movie(MovieCatalog * c){
     char name[MAX_TITLE_LEN];
     printf("Digite o nome do filme:\n");
     scanf("%99[^\n]" , name);
-    printf("Digite a idade indicativa:\n");
-    scanf("%d" , &min_age);
+    read_int("Digite a idade indicativa:\n", &min_age);
 
     if (min_age < 0) {
         printf("Erro: a idade indicativa nao pode ser negativa.\n");
