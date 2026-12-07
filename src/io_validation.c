@@ -10,7 +10,7 @@ int is_valid_audience(int audience) {
     return (audience >= 0) ? 1 : 0;
 }
 
-void clear_stdin_buffer(void) {
+void clear_stdin_buffer() {
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF) {
 
