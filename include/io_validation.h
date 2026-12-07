@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "movies.h"
 
-void clear_stdin_buffer(void);
+void clear_stdin_buffer();
 int read_int(const char *prompt, int *out_value);
 int is_valid_weekday(int weekday);
 int is_valid_audience(int audience);
