@@ -8,8 +8,9 @@
 static void confirm_to_continue(){
     printf("===================================\n");
     printf("\nPressione Enter para continuar...\n");
-    getchar();
     clear_stdin_buffer();
+    getchar();
+    printf("\033[1;1H\033[2J");
 }
 
 
@@ -29,8 +30,25 @@ static void list_movies(MovieCatalog *catalog) {
     }
 
     confirm_to_continue();
-    
 }
+
+static void list_movies_for_session(MovieCatalog *catalog) {
+    
+    int a;
+
+    if (catalog == NULL || catalog->count == 0) {
+        printf("\nNenhum filme cadastrado ainda.\n");
+        confirm_to_continue();
+        return;
+    }
+
+    printf("\n=== Filmes Cadastrados ===\n");
+    for (size_t i = 0; i < catalog->count; i++) {
+        print_movie(&catalog->items[i]);
+    }
+
+}
+
 
 static void scan_movie(MovieCatalog * c){
     int min_age;
@@ -59,10 +77,11 @@ static void scan_movie(MovieCatalog * c){
 static void handle_add_session(SessionSchedule *schedule, MovieCatalog *catalog) {
     if (catalog->count == 0) {
         printf("\nCadastre ao menos um filme antes de registrar sessoes.\n");
+        confirm_to_continue();
         return;
     }
 
-    list_movies(catalog);
+    list_movies_for_session(catalog);
 
     int movie_id = 0;
     int weekday = 0;
@@ -104,6 +123,7 @@ static void handle_add_session(SessionSchedule *schedule, MovieCatalog *catalog)
     }
 
     printf("Sessao cadastrada com sucesso! ID da sessao: %d\n", session_id);
+    confirm_to_continue();
 }
 
 static void print_menu(void) {
@@ -151,6 +171,7 @@ int main(){
                 break;
             case 4:
                 print_schedule(&schedule, &catalog);
+                confirm_to_continue();
                 break;
             case 0:
                 printf("Encerrando e liberando memoria...\n");
