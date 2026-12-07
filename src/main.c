@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdint.h>
-#include "movies.h"
-#include "sessions.h"
-#include "io_validation.h"
+#include "../include/movies.h"
+#include "../include/sessions.h"
+#include "../include/io_validation.h"
 
 static void list_movies(MovieCatalog *catalog) {
     if (catalog == NULL || catalog->count == 0) {
@@ -19,11 +19,13 @@ static void list_movies(MovieCatalog *catalog) {
 static void scan_movie(MovieCatalog * c){
     int min_age;
     char name[MAX_TITLE_LEN];
-    printf("Digite o nome do filme e a idade indicativa:\n");
-    if (scanf("%99s %d", name, &min_age) == 2) {
-        if (add_movie(c, name, min_age) >= 0) {
-            printf("deu certo\n");
-        }
+    printf("Digite o nome do filme:\n");
+    scanf("%99[^\n]" , name);
+    printf("Digite a idade indicativa:\n");
+    scanf("%d" , &min_age);
+
+    if (add_movie(c, name, min_age) >= 0) {
+        printf("deu certo\n");
     }
     
 }
