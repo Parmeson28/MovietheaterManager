@@ -56,6 +56,12 @@ static void scan_movie(MovieCatalog * c){
     printf("Digite a idade indicativa:\n");
     scanf("%d" , &min_age);
 
+    if (min_age < 0) {
+        printf("Erro: a idade indicativa nao pode ser negativa.\n");
+        confirm_to_continue();
+        return;
+    }
+    
     if (add_movie(c, name, min_age) >= 0) {
         printf("Preview do filme:\n");
         printf("===================================\n");
